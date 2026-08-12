@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. A.P.J. Abdul Kalam - Tribute Page</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            background:#f4f7fa;
+            color:#333;
+            line-height:1.8;
+        }
+
+        h1,h2{
+            font-family:Georgia, serif;
+        }
+
+        .container{
+            width:90%;
+            max-width:1100px;
+            margin:auto;
+        }
+
+        /* Hero Section */
+
+        .hero{
+            background:#0b3d91;
+            color:white;
+            text-align:center;
+            padding:60px 20px;
+        }
+
+        .hero h1{
+            font-size:3rem;
+            margin-bottom:10px;
+        }
+
+        .hero p{
+            font-size:1.2rem;
+            opacity:.9;
+        }
+
+        .hero img{
+            width:280px;
+            max-width:100%;
+            margin-top:30px;
+            border-radius:12px;
+            box-shadow:0 10px 30px rgba(0,0,0,.3);
+        }
+
+        /* Biography */
+
+        .bio{
+            background:white;
+            padding:60px 20px;
+        }
+
+        .bio h2{
+            text-align:center;
+            margin-bottom:25px;
+            color:#0b3d91;
+        }
+
+        .bio p{
+            margin-bottom:20px;
+            text-align:justify;
+        }
+
+        /* Timeline */
+
+        .timeline{
+            background:#eef5ff;
+            padding:60px 20px;
+        }
+
+        .timeline h2{
+            text-align:center;
+            color:#0b3d91;
+            margin-bottom:30px;
+        }
+
+        .timeline ol{
+            max-width:850px;
+            margin:auto;
+        }
+
+        .timeline li{
+            background:white;
+            margin:15px 0;
+            padding:18px;
+            border-left:6px solid #0b3d91;
+            border-radius:8px;
+            box-shadow:0 4px 10px rgba(0,0,0,.08);
+        }
+
+        /* Quote */
+
+        .quote{
+            background:#0b3d91;
+            color:white;
+            text-align:center;
+            padding:70px 20px;
+        }
+
+        .quote blockquote{
+            font-size:1.5rem;
+            font-style:italic;
+            max-width:800px;
+            margin:auto;
+        }
+
+        .quote span{
+            display:block;
+            margin-top:20px;
+            font-weight:bold;
+        }
+
+        /* Footer */
+
+        footer{
+            background:#222;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+        /* Responsive */
+
+        @media(max-width:768px){
+
+            .hero h1{
+                font-size:2.2rem;
+            }
+
+            .hero p{
+                font-size:1rem;
+            }
+
+            .quote blockquote{
+                font-size:1.2rem;
+            }
+
+            .timeline li{
+                padding:15px;
+            }
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <!-- Hero -->
+
+    <section class="hero">
+        <div class="container">
+            <h1>Dr. A.P.J. Abdul Kalam</h1>
+            <p>The People's President and the Missile Man of India</p>
+
+            <img src="Abdul.jpg"
+                alt="Dr. APJ Abdul Kalam">
+        </div>
+    </section>
+
+    <!-- Biography -->
+
+    <section class="bio">
+        <div class="container">
+
+            <h2>Biography</h2>
+
+            <p>
+                Dr. A.P.J. Abdul Kalam was one of India's most respected scientists,
+                teachers, and leaders. Born on 15 October 1931 in Rameswaram, Tamil Nadu,
+                he came from a humble family and achieved greatness through hard work,
+                discipline, and dedication to learning.
+            </p>
+
+            <p>
+                Kalam made remarkable contributions to India's space and missile
+                development programs. His leadership in important defense and scientific
+                projects earned him the title "Missile Man of India." His work inspired
+                generations of engineers and scientists across the country.
+            </p>
+
+            <p>
+                In 2002, he became the 11th President of India. Unlike many political
+                leaders, he was admired for his simplicity, honesty, and deep connection
+                with students. He believed that education and innovation were the strongest
+                tools for building a better nation.
+            </p>
+
+            <p>
+                Even after leaving the presidency, Dr. Kalam continued teaching,
+                motivating young minds, and encouraging everyone to dream big. His life
+                remains an inspiring example of humility, perseverance, and service to the
+                nation.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- Timeline -->
+
+    <section class="timeline">
+        <div class="container">
+
+            <h2>Key Achievements</h2>
+
+            <ol>
+                <li><strong>1931:</strong> Born in Rameswaram, Tamil Nadu.</li>
+
+                <li><strong>1960:</strong> Graduated in Aerospace Engineering and joined DRDO.</li>
+
+                <li><strong>1980:</strong> Played a major role in launching India's first satellite launch vehicle (SLV-III).</li>
+
+                <li><strong>1998:</strong> Contributed significantly to the Pokhran-II nuclear tests.</li>
+
+                <li><strong>2002–2007:</strong> Served as the 11th President of India.</li>
+
+                <li><strong>2015:</strong> Passed away while delivering a lecture to students, doing what he loved most.</li>
+            </ol>
+
+        </div>
+    </section>
+
+    <!-- Quote -->
+
+    <section class="quote">
+
+        <blockquote>
+            "Dream, dream, dream. Dreams transform into thoughts and thoughts result in action."
+            <span>— Dr. A.P.J. Abdul Kalam</span>
+        </blockquote>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+        <p>Tribute Page | Designed with HTML & CSS</p>
+    </footer>
+
+</body>
+</html>

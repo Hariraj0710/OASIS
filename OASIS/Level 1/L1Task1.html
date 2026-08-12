@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Brew Haven Coffee</title>
+
+<style>
+/* ---------------- ROOT / BASE ---------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    color: #2b2b2b;
+    background: #faf7f3;
+}
+
+/* Color palette */
+:root {
+    --primary: #4b2e2a;
+    --secondary: #c8a27a;
+    --accent: #f4e7db;
+    --dark: #2b2b2b;
+    --light: #ffffff;
+}
+
+/* ---------------- NAVBAR ---------------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--primary);
+    color: var(--light);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+}
+
+nav a {
+    color: var(--light);
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--secondary);
+}
+
+/* ---------------- HERO ---------------- */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                url('https://images.unsplash.com/photo-1509042239860-f550ce710b93') center/cover no-repeat;
+    color: white;
+    text-align: center;
+    padding: 120px 20px;
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--secondary);
+    color: var(--dark);
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #b88963;
+}
+
+/* ---------------- SECTIONS ---------------- */
+section {
+    padding: 60px 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* About */
+.about {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.about-text {
+    flex: 1;
+    min-width: 280px;
+}
+
+.about-text h3 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+.about-text p {
+    font-size: 1rem;
+}
+
+.about-img {
+    flex: 1;
+    min-width: 280px;
+}
+
+.about-img img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* Features */
+.features {
+    background: var(--accent);
+    text-align: center;
+}
+
+.features h3 {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    color: var(--primary);
+}
+
+.feature-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 250px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.card h4 {
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+/* Testimonials */
+.testimonials h3 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    color: var(--primary);
+}
+
+.testimonial-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.testimonial {
+    background: white;
+    padding: 20px;
+    border-left: 5px solid var(--secondary);
+    width: 300px;
+}
+
+/* ---------------- FOOTER ---------------- */
+footer {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+footer a {
+    color: var(--secondary);
+    text-decoration: none;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 768px) {
+    .hero h2 {
+        font-size: 1.8rem;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 0.85rem;
+    }
+
+    .about {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<header>
+    <h1>Brew Haven</h1>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#testimonials">Reviews</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <h2>Crafted Coffee, Cozy Moments</h2>
+    <p>Your daily dose of freshness brewed to perfection.</p>
+    <a href="#features" class="btn">Explore Menu</a>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="container about">
+        <div class="about-text">
+            <h3>About Us</h3>
+            <p>
+                Brew Haven is a cozy coffee shop dedicated to serving ethically sourced,
+                freshly roasted coffee. Whether you're working, relaxing, or catching up
+                with friends, we’re your perfect spot.
+            </p>
+        </div>
+        <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814" alt="coffee shop"/>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="features">
+    <div class="container">
+        <h3>Why Choose Us</h3>
+        <div class="feature-grid">
+            <div class="card">
+                <h4>Fresh Beans</h4>
+                <p>We roast our coffee beans daily for maximum freshness.</p>
+            </div>
+            <div class="card">
+                <h4>Cozy Ambience</h4>
+                <p>A warm space designed for comfort and productivity.</p>
+            </div>
+            <div class="card">
+                <h4>Free WiFi</h4>
+                <p>Stay connected while you enjoy your favorite brew.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="testimonials">
+    <div class="container">
+        <h3>What Customers Say</h3>
+        <div class="testimonial-grid">
+            <div class="testimonial">
+                “Best coffee in town! The atmosphere is unbeatable.”
+            </div>
+            <div class="testimonial">
+                “Perfect place to work and relax. Highly recommended.”
+            </div>
+            <div class="testimonial">
+                “Amazing service and delicious espresso every time.”
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Brew Haven Coffee</p>
+    <p>
+        Contact: hello@brewhaven.com | 
+        <a href="#">Instagram</a> | 
+        <a href="#">Facebook</a>
+    </p>
+</footer>
+
+</body>
+</html>

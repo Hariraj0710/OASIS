@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional To-Do App</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#333;
+}
+
+.container{
+    width:90%;
+    max-width:900px;
+    margin:40px auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    color:#1f3c88;
+}
+
+.input-area{
+    display:flex;
+    gap:10px;
+    margin-bottom:30px;
+}
+
+.input-area input{
+    flex:1;
+    padding:14px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.input-area button{
+    padding:14px 24px;
+    border:none;
+    background:#1f6feb;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.input-area button:hover{
+    background:#1558c0;
+}
+
+.lists{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.card h2{
+    margin-bottom:10px;
+}
+
+.count{
+    color:#777;
+    margin-bottom:15px;
+    font-size:14px;
+}
+
+ul{
+    list-style:none;
+}
+
+.task{
+    border:1px solid #e5e5e5;
+    border-radius:10px;
+    padding:12px;
+    margin-bottom:12px;
+    background:#fafafa;
+}
+
+.task-top{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:center;
+}
+
+.task-text{
+    flex:1;
+    word-break:break-word;
+}
+
+.task.completed .task-text{
+    text-decoration:line-through;
+    color:gray;
+}
+
+.time{
+    margin-top:8px;
+    font-size:12px;
+    color:#888;
+}
+
+.actions{
+    display:flex;
+    gap:6px;
+}
+
+.actions button{
+    border:none;
+    padding:7px 12px;
+    border-radius:6px;
+    cursor:pointer;
+    color:white;
+    font-size:13px;
+}
+
+.complete{
+    background:#28a745;
+}
+
+.edit{
+    background:#f0ad4e;
+}
+
+.delete{
+    background:#dc3545;
+}
+
+.empty{
+    color:#999;
+    text-align:center;
+    padding:20px;
+}
+
+@media(max-width:768px){
+
+.lists{
+grid-template-columns:1fr;
+}
+
+.input-area{
+flex-direction:column;
+}
+
+.input-area button{
+width:100%;
+}
+
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>📝 Professional To-Do List</h1>
+
+<div class="input-area">
+<input type="text" id="taskInput" placeholder="Enter a new task...">
+<button onclick="addTask()">Add Task</button>
+</div>
+
+<div class="lists">
+
+<div class="card">
+
+<h2>Pending Tasks</h2>
+
+<div class="count" id="pendingCount">0 Pending</div>
+
+<ul id="pendingList"></ul>
+
+<div class="empty" id="pendingEmpty">
+No pending tasks 🎉
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Completed Tasks</h2>
+
+<div class="count" id="completedCount">0 Completed</div>
+
+<ul id="completedList"></ul>
+
+<div class="empty" id="completedEmpty">
+No completed tasks yet.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+function saveTasks(){
+localStorage.setItem("tasks",JSON.stringify(tasks));
+}
+
+function formatDate(date){
+return new Date(date).toLocaleString();
+}
+
+function addTask(){
+
+const input=document.getElementById("taskInput");
+
+const text=input.value.trim();
+
+if(text==="") return;
+
+tasks.push({
+id:Date.now(),
+text:text,
+completed:false,
+added:new Date(),
+completedTime:null
+});
+
+input.value="";
+
+saveTasks();
+
+render();
+
+}
+
+function toggleTask(id){
+
+tasks=tasks.map(task=>{
+
+if(task.id===id){
+
+task.completed=!task.completed;
+
+task.completedTime=task.completed?new Date():null;
+
+}
+
+return task;
+
+});
+
+saveTasks();
+
+render();
+
+}
+
+function deleteTask(id){
+
+tasks=tasks.filter(task=>task.id!==id);
+
+saveTasks();
+
+render();
+
+}
+
+function editTask(id,element){
+
+const task=tasks.find(t=>t.id===id);
+
+const input=document.createElement("input");
+
+input.value=task.text;
+
+input.style.width="100%";
+
+element.replaceWith(input);
+
+input.focus();
+
+input.onblur=saveEdit;
+
+input.onkeydown=(e)=>{
+
+if(e.key==="Enter") saveEdit();
+
+};
+
+function saveEdit(){
+
+task.text=input.value.trim() || task.text;
+
+saveTasks();
+
+render();
+
+}
+
+}
+
+function render(){
+
+const pending=document.getElementById("pendingList");
+
+const completed=document.getElementById("completedList");
+
+pending.innerHTML="";
+
+completed.innerHTML="";
+
+let p=0,c=0;
+
+tasks.forEach(task=>{
+
+const li=document.createElement("li");
+
+li.className="task";
+
+if(task.completed) li.classList.add("completed");
+
+li.innerHTML=`
+
+<div class="task-top">
+
+<div class="task-text">${task.text}</div>
+
+<div class="actions">
+
+<button class="complete">
+${task.completed?"Undo":"Done"}
+</button>
+
+<button class="edit">
+Edit
+</button>
+
+<button class="delete">
+Delete
+</button>
+
+</div>
+
+</div>
+
+<div class="time">
+Added: ${formatDate(task.added)}
+${task.completedTime ? "<br>Completed: "+formatDate(task.completedTime):""}
+</div>
+
+`;
+
+li.querySelector(".complete").onclick=()=>toggleTask(task.id);
+
+li.querySelector(".delete").onclick=()=>deleteTask(task.id);
+
+li.querySelector(".edit").onclick=()=>editTask(task.id,li.querySelector(".task-text"));
+
+if(task.completed){
+
+completed.appendChild(li);
+
+c++;
+
+}else{
+
+pending.appendChild(li);
+
+p++;
+
+}
+
+});
+
+document.getElementById("pendingCount").textContent=p+" Pending";
+
+document.getElementById("completedCount").textContent=c+" Completed";
+
+document.getElementById("pendingEmpty").style.display=p?"none":"block";
+
+document.getElementById("completedEmpty").style.display=c?"none":"block";
+
+}
+
+document.getElementById("taskInput").addEventListener("keypress",function(e){
+
+if(e.key==="Enter") addTask();
+
+});
+
+render();
+
+</script>
+
+</body>
+</html>

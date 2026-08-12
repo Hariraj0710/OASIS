@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temperature Converter</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    padding:20px;
+}
+
+.container{
+    background:#fff;
+    width:100%;
+    max-width:420px;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 15px 35px rgba(0,0,0,.2);
+}
+
+h1{
+    text-align:center;
+    color:#222;
+    margin-bottom:25px;
+}
+
+label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:8px;
+    color:#333;
+}
+
+input,select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+    margin-bottom:20px;
+    outline:none;
+    transition:.3s;
+}
+
+input:focus,
+select:focus{
+    border-color:#2196f3;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    background:#2196f3;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#1976d2;
+}
+
+.error{
+    color:#e53935;
+    text-align:center;
+    margin-top:18px;
+    font-weight:bold;
+}
+
+.results{
+    margin-top:25px;
+}
+
+.result-box{
+    background:#f5f7fa;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:12px;
+    font-size:17px;
+    color:#333;
+    border-left:5px solid #2196f3;
+}
+
+@media(max-width:500px){
+
+.container{
+    padding:22px;
+}
+
+h1{
+    font-size:25px;
+}
+
+button{
+    font-size:16px;
+}
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Temperature Converter</h1>
+
+<label>Temperature</label>
+<input
+type="text"
+id="temperature"
+placeholder="Enter temperature">
+
+<label>Select Unit</label>
+<select id="unit">
+<option value="C">Celsius (°C)</option>
+<option value="F">Fahrenheit (°F)</option>
+<option value="K">Kelvin (K)</option>
+</select>
+
+<button onclick="convertTemperature()">
+Convert
+</button>
+
+<div id="error" class="error"></div>
+
+<div class="results" id="results">
+
+<div class="result-box">
+Celsius: --
+</div>
+
+<div class="result-box">
+Fahrenheit: --
+</div>
+
+<div class="result-box">
+Kelvin: --
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function convertTemperature(){
+
+const value=document.getElementById("temperature").value.trim();
+const unit=document.getElementById("unit").value;
+
+const error=document.getElementById("error");
+const results=document.getElementById("results");
+
+error.innerHTML="";
+
+if(value===""){
+error.innerHTML="Please enter a temperature.";
+return;
+}
+
+if(isNaN(value)){
+error.innerHTML="Only numeric values are allowed.";
+return;
+}
+
+let temp=parseFloat(value);
+
+let celsius,fahrenheit,kelvin;
+
+if(unit==="C"){
+
+if(temp<-273.15){
+error.innerHTML="Temperature cannot be below absolute zero (-273.15°C).";
+return;
+}
+
+celsius=temp;
+fahrenheit=(temp*9/5)+32;
+kelvin=temp+273.15;
+
+}
+
+else if(unit==="F"){
+
+if(temp<-459.67){
+error.innerHTML="Temperature cannot be below absolute zero (-459.67°F).";
+return;
+}
+
+celsius=(temp-32)*5/9;
+fahrenheit=temp;
+kelvin=celsius+273.15;
+
+}
+
+else{
+
+if(temp<0){
+error.innerHTML="Temperature cannot be below absolute zero (0 K).";
+return;
+}
+
+kelvin=temp;
+celsius=temp-273.15;
+fahrenheit=(celsius*9/5)+32;
+
+}
+
+results.innerHTML=`
+
+<div class="result-box">
+<b>Celsius:</b> ${celsius.toFixed(2)} °C
+</div>
+
+<div class="result-box">
+<b>Fahrenheit:</b> ${fahrenheit.toFixed(2)} °F
+</div>
+
+<div class="result-box">
+<b>Kelvin:</b> ${kelvin.toFixed(2)} K
+</div>
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>
